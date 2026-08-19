@@ -1,0 +1,19 @@
+{
+  "header": {
+    "logo": "LandrosDev",
+    "nav": {
+      "home": "Home",
+      "services": {
+        "label": "Services",
+        "items": {
+          "webDev": "Web Development",
+          "softwareDev": "Software Development",
+          "mobileApps": "Mobile Apps"
+        }
+      },
+      "about": "About me",
+      "portfolio": "Portfolio",
+      "contact": "Contact"
+    }
+  }
+}

@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from "react";
 
-const TARGET_DATE = new Date("2026-08-19T00:00:00");
+const BASE_DATE = new Date("2026-08-19T00:00:00");
+const EXTRA_DAYS = 7; 
+
+const TARGET_DATE = new Date(BASE_DATE.getTime() + EXTRA_DAYS * 24 * 60 * 60 * 1000);
 
 type TimeLeft = {
   days: number;
