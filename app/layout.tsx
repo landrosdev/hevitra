@@ -17,7 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <LanguageProvider>
           <Header />
-            <main className="flex-1 flex flex-col container-app">{children}</main>
+            <main className="flex-1 flex flex-col ">{children}</main>
           <Footer />
         </LanguageProvider>
       </body>
