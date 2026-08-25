@@ -49,7 +49,7 @@ export default function Header(){
             {/* Navigation */}
             <div className="hidden md:flex">
                 <ul className="flex items-center gap-8 text-sm font-medium">
-                    <Link  className="hover:text-blue transition-colors" href="">{t.header.nav.home}</Link>
+                    <Link  className="hover:text-blue transition-colors" href="/">{t.header.nav.home}</Link>
                     <li 
                         className="relative"
                         onMouseEnter={() => setServicesOpen(true)}
@@ -68,12 +68,12 @@ export default function Header(){
                             }`}
                         >
                             <li>
-                                <Link href="" className="block px-4 py-3 hover:bg-blue hover:text-white transition-colors whitespace-nowrap">
+                                <Link href="/web" className="block px-4 py-3 hover:bg-blue hover:text-white transition-colors whitespace-nowrap">
                                    {t.header.nav.services.items.webDev}
                                 </Link>
                             </li>
                             <li>
-                                <Link href="" className="block px-4 py-3 hover:bg-blue hover:text-white transition-colors whitespace-nowrap">
+                                <Link href="/logiciel" className="block px-4 py-3 hover:bg-blue hover:text-white transition-colors whitespace-nowrap">
                                     {t.header.nav.services.items.softwareDev}
                                 </Link>
                             </li>
