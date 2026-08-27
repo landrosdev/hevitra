@@ -78,7 +78,7 @@ export default function Header(){
                                 </Link>
                             </li>
                             <li>
-                                <Link href="" className="block px-4 py-3 hover:bg-blue hover:text-white transition-colors whitespace-nowrap">
+                                <Link href="/mobile" className="block px-4 py-3 hover:bg-blue hover:text-white transition-colors whitespace-nowrap">
                                     {t.header.nav.services.items.mobileApps}
                                 </Link>
                             </li>
@@ -90,7 +90,7 @@ export default function Header(){
                 </ul>
             </div>
 
-            {/* Change des langues */}
+            {/* Change des langues 
             <div className="relative">
                 <button onClick={() => setOpen(!open)} className="flex items-center gap-2">
                     <CurrentFlag className="w-5 h-4" />
@@ -111,7 +111,7 @@ export default function Header(){
                     })}
                     </ul>
                 )}
-            </div>
+            </div> */}
 
             {/* MENU SUR MOBILE */}
             {/* Overlay sombre derrière le panel */}
@@ -160,17 +160,17 @@ export default function Header(){
 
                         <ul className={`flex flex-col overflow-hidden transition-all duration-300 ${mobileServicesOpen ? "max-h-40" : "max-h-0"}`}>
                             <li>
-                                <Link href="" className="block py-2 pl-4 text-(--color-gray) hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>
+                                <Link href="web" className="block py-2 pl-4 text-(--color-gray) hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>
                                     {t.header.nav.services.items.webDev}
                                 </Link>
                             </li>
                             <li>
-                                <Link href="" className="block py-2 pl-4 text-(--color-gray) hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>
+                                <Link href="logiciel" className="block py-2 pl-4 text-(--color-gray) hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>
                                    {t.header.nav.services.items.softwareDev}
                                 </Link>
                             </li>
                             <li>
-                                <Link href="" className="block py-2 pl-4 text-(--color-gray) hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>
+                                <Link href="mobile" className="block py-2 pl-4 text-(--color-gray) hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>
                                     {t.header.nav.services.items.mobileApps}
                                 </Link>
                             </li>

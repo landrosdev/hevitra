@@ -129,44 +129,44 @@ export default function Logiciel (){
                     </div>
 
                     {/* Exemples de solutions */}
-<AnimateOnScroll type="up" delay={300}>
-    <div className="mt-16">
+                    <AnimateOnScroll type="up" delay={300}>
+                        <div className="mt-16">
 
-        <div className="mb-6">
-            <h2 className="text-xl sm:text-2xl font-bold">
-                Exemples de solutions
-            </h2>
+                            <div className="mb-6">
+                                <h2 className="text-xl sm:text-2xl font-bold">
+                                    Exemples de solutions
+                                </h2>
 
-            <p className="text-sm text-gray mt-2 max-w-2xl">
-                Des logiciels conçus pour répondre aux besoins de différents
-                secteurs et activités.
-            </p>
-        </div>
+                                <p className="text-sm text-gray mt-2 max-w-2xl">
+                                    Des logiciels conçus pour répondre aux besoins de différents
+                                    secteurs et activités.
+                                </p>
+                            </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {solutions.map((solution) => {
-                const Icon = solution.icon
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                {solutions.map((solution) => {
+                                    const Icon = solution.icon
 
-                return (
-                    <div
-                        key={solution.title}
-                        className="bg-white rounded-xl px-4 py-4 flex items-center justify-between gap-3 shadow-card"
-                    >
-                        <span className="text-sm font-medium">
-                            {solution.title}
-                        </span>
+                                    return (
+                                        <div
+                                            key={solution.title}
+                                            className="bg-white rounded-xl px-4 py-4 flex items-center justify-between gap-3 shadow-card"
+                                        >
+                                            <span className="text-sm font-medium">
+                                                {solution.title}
+                                            </span>
 
-                        <Icon
-                            size={20}
-                            className="text-blue flex-shrink-0"
-                        />
-                    </div>
-                )
-            })}
-        </div>
+                                            <Icon
+                                                size={20}
+                                                className="text-blue flex-shrink-0"
+                                            />
+                                        </div>
+                                    )
+                                })}
+                            </div>
 
-    </div>
-</AnimateOnScroll>
+                        </div>
+                    </AnimateOnScroll>
 
                 </div>
 
