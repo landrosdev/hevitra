@@ -6,6 +6,7 @@ import {
 } from "lucide-react"
 
 import ServiceCard from "../../components/ServiceCard"
+import HeroSection from "../../components/HeroSection"
 
 export default function Web (){
 
@@ -64,9 +65,15 @@ export default function Web (){
     return (
         <div>
 
+            <HeroSection
+                title="Développement web"
+                backgroundImage="/web.jpg"
+            />
+
             {/* Container de contenu section 1 + image à droite */}
             <section className="container-app section-y">
-                <div className="max-w-2xl">
+                <h4 className="uppercase text-xs font-medium text-blue tracking-wide">Développement web</h4>
+                <div className="max-w-2xl mt-5">
                     <AnimateOnScroll type="up">
                         <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">
                             Créons un site adapté à votre activité

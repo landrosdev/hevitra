@@ -1,9 +1,15 @@
 import { Quote, Star } from "lucide-react"
 import { testimonials } from "../../data/testimonials"
+import HeroSection from "../../components/HeroSection"
 
 export default function TemoignagesPage() {
     return (
         <section className="w-full bg-white">
+
+            <HeroSection
+                title="Témoignages"
+                backgroundImage="/temoin.jpg"
+            />
             <div className="container-app section-y">
 
                 <h4 className="uppercase text-xs font-medium text-blue tracking-wide">Témoignages</h4>

@@ -29,7 +29,7 @@ export default function Footer (){
                             <span>Landros<span className="text-white/70">Dev</span></span>
                         </Link>
 
-                        <p className="text-sm text-white/70">Développeur Freelance Web, Application et Logiciel</p>
+                        <p className="text-sm text-white/70">Développeur Web, Application et Logiciel</p>
 
                         {/* Réseaux sociaux */}
                         <div className="flex items-center gap-3 mt-2">

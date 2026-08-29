@@ -33,7 +33,7 @@ export default function Header(){
     const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
 
     return (
-        <header className="container-app flex items-center justify-between py-4 relative">
+        <header className="container-app flex items-center justify-between py-4 relative z-50">
 
             {/* Bouton hamburger - visible seulement mobile */}
             <button onClick={() => setMobileOpen(true)} className="md:hidden">
@@ -84,7 +84,7 @@ export default function Header(){
                             </li>
                         </ul>
                     </li>
-                    <Link  className="hover:text-blue transition-colors" href="">{t.header.nav.about}</Link>
+                    <Link  className="hover:text-blue transition-colors" href="apropos">{t.header.nav.about}</Link>
                     <Link  className="hover:text-blue transition-colors" href="">{t.header.nav.portfolio}</Link>
                     <Link  className="hover:text-blue transition-colors" href="">{t.header.nav.contact}</Link>
                 </ul>

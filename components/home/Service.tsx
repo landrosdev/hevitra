@@ -88,7 +88,7 @@ export default function Service () {
                                 <Check size={16} className="text-blue flex-shrink-0" />
                             </li>
                         </ul>
-                        <Link href="" className="flex items-center gap-1 text-sm font-medium text-blue hover:gap-2 transition-all mt-auto">
+                        <Link href="/mobile" className="flex items-center gap-1 text-sm font-medium text-blue hover:gap-2 transition-all mt-auto">
                             En savoir plus
                             <ArrowRight size={16} />
                         </Link>

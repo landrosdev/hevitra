@@ -1,12 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap");
 @import "tailwindcss";
 
 :root {
+
   /* === Couleurs de base === */
+
   --background: #ffffff;
   --foreground: #171717;
 
   /* === Palette principale === */
+
   --color-blue: #2563eb;
   --color-blue-hover: #1d4ed8;
   --color-blue-light: #dbeafe;
@@ -21,7 +23,7 @@
   --color-gray-light: #e5e7eb;
 
   /* === Typographie === */
-   --font-sans: "Space Grotesk", Arial, Helvetica, sans-serif;
+
   --font-mono: "Courier New", monospace;
 
   --text-xs: 0.75rem;
@@ -30,26 +32,38 @@
   --text-lg: 1.125rem;
   --text-xl: 1.25rem;
   --text-2xl: 1.5rem;
+
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-bold: 700;
 
   /* === Bordures === */
+
   --radius-sm: 0.270rem;
   --radius-md: 0.2rem;
   --radius-lg: 0.50rem;
+
   --border-width: 1px;
   --border-color: var(--color-gray-light);
 
   /* === Ombres === */
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08),
+                 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 @theme inline {
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+
+  /* === Typographie === */
+
+  --font-title: var(--font-title);
+  --font-text: var(--font-text);
   --font-mono: var(--font-mono);
+
+  /* === Couleurs === */
 
   --color-blue: var(--color-blue);
   --color-blue-hover: var(--color-blue-hover);
@@ -64,15 +78,28 @@
 }
 
 /* === Base === */
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: var(--font-text);
   font-size: var(--text-base);
   line-height: 1.5;
 }
 
+/* === Titres === */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-title);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+}
+
 /* === Layout === */
+
 .container-app {
   width: 100%;
   max-width: 100rem;
@@ -83,17 +110,21 @@ body {
 }
 
 @media (min-width: 768px) {
+
   .container-app {
     padding-left: 3rem;
     padding-right: 3rem;
   }
+
 }
 
 @media (min-width: 1024px) {
+
   .container-app {
     padding-left: 5rem;
     padding-right: 5rem;
   }
+
 }
 
 .section-y {
@@ -102,36 +133,44 @@ body {
 }
 
 @media (min-width: 768px) {
+
   .section-y {
     padding-top: 6rem;
     padding-bottom: 6rem;
   }
-}
 
-h1, h2, h3, h4 {
-  font-weight: var(--font-weight-bold);
-  line-height: 1.2;
 }
 
 /* === Boutons === */
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+
   padding: 0.625rem 1.25rem;
+
   border-radius: var(--radius-md);
+
+  font-family: var(--font-text);
   font-weight: var(--font-weight-medium);
   font-size: var(--text-sm);
+
   border: var(--border-width) solid transparent;
+
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .btn-primary {
   background: var(--color-blue);
   color: var(--color-white);
 }
+
 .btn-primary:hover {
   background: var(--color-blue-hover);
 }
@@ -140,6 +179,7 @@ h1, h2, h3, h4 {
   background: var(--color-whatsapp);
   color: var(--color-white);
 }
+
 .btn-whatsapp:hover {
   background: var(--color-whatsapp-hover);
 }
@@ -149,32 +189,47 @@ h1, h2, h3, h4 {
   color: var(--foreground);
   border-color: var(--border-color);
 }
+
 .btn-outline:hover {
   background: var(--color-gray-light);
 }
 
 /* === Inputs === */
+
 .input {
   width: 100%;
+
   padding: 0.625rem 0.875rem;
+
   border: var(--border-width) solid var(--border-color);
   border-radius: var(--radius-md);
+
   background: var(--background);
   color: var(--foreground);
+
+  font-family: var(--font-text);
   font-size: var(--text-sm);
+
   transition: border-color 0.15s ease;
 }
+
 .input:focus {
   outline: none;
+
   border-color: var(--color-blue);
+
   box-shadow: 0 0 0 3px var(--color-blue-light);
 }
 
 /* === Cartes === */
+
 .card {
   background: var(--background);
+
   border: var(--border-width) solid var(--border-color);
   border-radius: var(--radius-lg);
+
   box-shadow: var(--shadow-card);
+
   padding: 1.25rem;
 }

@@ -19,6 +19,8 @@ import {
     Network,
 } from "lucide-react"
 
+import HeroSection from "../../components/HeroSection"
+
 const services = [
     {
         step: "01",
@@ -98,9 +100,15 @@ export default function Logiciel (){
     return (
         <div>
 
+            <HeroSection
+                title="Logiciels"
+                backgroundImage="/logiciel.jpg"
+            />
+
             {/* Container de contenu section 1 + image à droite */}
             <section className="container-app section-y">
-                <div className="max-w-2xl">
+                <h4 className="uppercase text-xs font-medium text-blue tracking-wide">Logiciels</h4>
+                <div className="max-w-2xl mt-5">
                     <AnimateOnScroll type="up">
                         <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">
                             Un logiciel adapté à votre façon de travailler
