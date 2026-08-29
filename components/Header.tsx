@@ -84,7 +84,7 @@ export default function Header(){
                             </li>
                         </ul>
                     </li>
-                    <Link  className="hover:text-blue transition-colors" href="apropos">{t.header.nav.about}</Link>
+                    <Link  className="hover:text-blue transition-colors" href="/apropos">{t.header.nav.about}</Link>
                     <Link  className="hover:text-blue transition-colors" href="">{t.header.nav.portfolio}</Link>
                     <Link  className="hover:text-blue transition-colors" href="">{t.header.nav.contact}</Link>
                 </ul>
