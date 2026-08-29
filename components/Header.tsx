@@ -177,7 +177,7 @@ export default function Header(){
                         </ul>
                     </li>
 
-                    <li><Link href="" className="block py-3 hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>{t.header.nav.about}</Link></li>
+                    <li><Link href="apropos" className="block py-3 hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>{t.header.nav.about}</Link></li>
                     <li><Link href="" className="block py-3 hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>{t.header.nav.portfolio}</Link></li>
                     <li><Link href="" className="block py-3 hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>{t.header.nav.contact}</Link></li>
                 </ul>
