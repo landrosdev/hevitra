@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   title: "LandrosDev | Développeur Freelance Web, Application et Logiciel",
   description:
     "LandrosDev, développeur freelance spécialisé en applications mobiles Flutter, backends NestJS, sites web Next.js/React et bases de données PostgreSQL. Développement web, mobile et logiciel sur mesure.",
+  icons: {
+    icon: "/images/ico.png", // Chemin vers votre image placée dans le dossier public/
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

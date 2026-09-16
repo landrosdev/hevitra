@@ -29,7 +29,7 @@ export default function Experiance (){
                     <a
                         href="https://landrosse.vercel.app/"
                         className="btn btn-primary mt-6"
-                        Target="_blank"
+                        target="_blank"
                     >
                         Voir mon portfolio
                         <ArrowRight size={17} />
