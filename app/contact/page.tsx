@@ -49,7 +49,7 @@ export default function Contact(){
                 backgroundImage="/contact.jpg"
             />
 
-            <section className="bg-blue-light/50">
+            <section className="bg-black text-white">
                 <div className="container-app section-y">
 
                     <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
@@ -57,11 +57,11 @@ export default function Contact(){
                         {/* Colonne gauche — 40% */}
                         <AnimateOnScroll type="left" className="lg:col-span-2">
                             <div>
-                                <h2 className="text-2xl sm:text-3xl font-bold">
+                                <h2 className="text-2xl sm:text-3xl font-bold ">
                                     Vous préférez échanger directement ?
                                 </h2>
 
-                                <p className="mt-4 text-sm sm:text-base text-gray">
+                                <p className="mt-4 text-sm sm:text-base text-blue">
                                     Contactez-moi directement sur WhatsApp ou Facebook pour discuter de votre projet.
                                 </p>
 
@@ -78,7 +78,7 @@ export default function Contact(){
                                             <span className="text-sm font-medium">
                                                 WhatsApp
                                             </span>
-                                            <p className="text-xs text-gray">
+                                            <p className="text-xs text-blue">
                                                 Échanger directement
                                             </p>
                                         </div>
@@ -95,7 +95,7 @@ export default function Contact(){
                                                 Facebook
                                             </span>
 
-                                            <p className="text-xs text-gray">
+                                            <p className="text-xs text-blue">
                                                 Me contacter sur Messenger
                                             </p>
                                         </div>
@@ -113,7 +113,7 @@ export default function Contact(){
                                     Parlons de votre projet
                                 </h2>
 
-                                <p className="mt-4 text-sm sm:text-base text-gray max-w-2xl">
+                                <p className="mt-4 text-sm sm:text-base text-blue max-w-2xl">
                                     Vous avez un besoin, une idée ou une problématique
                                     numérique ? Présentez-moi votre projet afin que nous
                                     puissions en discuter.
