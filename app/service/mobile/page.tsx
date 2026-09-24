@@ -1,122 +1,119 @@
 'use client'
-import AnimateOnScroll from "../../components/AnimateOnScroll"
+import AnimateOnScroll from "../../../components/AnimateOnScroll"
 
-import ServiceCard from "../../components/ServiceCard"
+import ServiceCard from "../../../components/ServiceCard"
 
 import {
-    Monitor,
-    Settings2,
-    Globe,
-    Database,
-    Users,
-    Wifi,
-    Hotel,
-    Utensils,
-    Store,
+    Smartphone,
+    Apple,
+    Layers3,
+    ShoppingCart,
+    CalendarCheck,
     GraduationCap,
-    Stethoscope,
-    Boxes,
-    Network,
+    Settings2,
+    Truck,
+    HeartPulse,
+    WalletCards,
 } from "lucide-react"
 
-import HeroSection from "../../components/HeroSection"
+import HeroSection from "../../../components/HeroSection"
 
 const services = [
     {
         step: "01",
-        title: "Logiciel desktop",
+        title: "Application Android",
         description:
-            "Pour travailler directement depuis un ordinateur, même sans connexion internet.",
+            "Pour proposer votre application aux utilisateurs Android et rendre vos services facilement accessibles.",
         items: [
-            { label: "Fonctionnement hors ligne", icon: Monitor },
-            { label: "Données stockées localement", icon: Database },
-            { label: "Outil adapté à votre activité", icon: Settings2 },
+            { label: "Application mobile", icon: Smartphone },
+            { label: "Services accessibles facilement", icon: ShoppingCart },
+            { label: "Expérience adaptée à Android", icon: Smartphone },
         ],
-        icon: Monitor,
+        icon: Smartphone,
         color: "bg-orange-500",
     },
 
     {
         step: "02",
-        title: "Logiciel Web",
+        title: "Application iOS",
         description:
-            "Pour accéder à votre outil depuis différents appareils et partager les informations selon vos besoins.",
+            "Pour offrir une expérience adaptée aux utilisateurs d'iPhone et d'iPad.",
         items: [
-            { label: "Accessible en ligne", icon: Globe },
-            { label: "Accès depuis plusieurs appareils", icon: Wifi },
-            { label: "Partage des informations", icon: Users },
+            { label: "Application iPhone", icon: Apple },
+            { label: "Application iPad", icon: Apple },
+            { label: "Expérience adaptée à iOS", icon: Smartphone },
         ],
-        icon: Globe,
+        icon: Apple,
         color: "bg-blue",
     },
 
     {
         step: "03",
-        title: "Logiciel sur mesure",
+        title: "Application multiplateforme",
         description:
-            "Pour répondre précisément aux besoins et aux processus spécifiques de votre entreprise.",
+            "Une même application pour Android et iOS avec une expérience cohérente sur les différents appareils.",
         items: [
-            { label: "Fonctionnalités personnalisées", icon: Settings2 },
-            { label: "Processus adaptés", icon: Settings2 },
-            { label: "Solution selon vos besoins", icon: Database },
+            { label: "Android et iOS", icon: Layers3 },
+            { label: "Une seule application", icon: Smartphone },
+            { label: "Expérience cohérente", icon: Layers3 },
         ],
-        icon: Settings2,
+        icon: Layers3,
         color: "bg-purple-500",
     },
 ]
 
 const solutions = [
     {
-        title: "Gestion hôtelière",
-        icon: Hotel,
+        title: "E-commerce",
+        icon: ShoppingCart,
     },
     {
-        title: "Gestion de restaurant",
-        icon: Utensils,
+        title: "Réservation",
+        icon: CalendarCheck,
     },
     {
-        title: "Gestion de commerce",
-        icon: Store,
-    },
-    {
-        title: "Gestion d'école",
+        title: "E-learning",
         icon: GraduationCap,
     },
     {
-        title: "Gestion de clinique",
-        icon: Stethoscope,
+        title: "Gestion",
+        icon: Settings2,
     },
     {
-        title: "Gestion de stock",
-        icon: Boxes,
+        title: "Livraison",
+        icon: Truck,
     },
     {
-        title: "ERP",
-        icon: Network,
+        title: "Santé",
+        icon: HeartPulse,
+    },
+    {
+        title: "Finance",
+        icon: WalletCards,
     },
 ]
-export default function Logiciel (){
+export default function Mobile (){
 
     return (
         <div>
 
             <HeroSection
-                title="Logiciels"
-                backgroundImage="/logiciel.jpg"
+                title="Applications mobiles"
+                backgroundImage="/mobile.jpg"
             />
 
             {/* Container de contenu section 1 + image à droite */}
             <section className="container-app section-y">
-                <h4 className="uppercase text-xs font-medium text-blue tracking-wide">Logiciels</h4>
+                <h4 className="uppercase text-xs font-medium text-blue tracking-wide">Application mobiles</h4>
                 <div className="max-w-2xl mt-5">
                     <AnimateOnScroll type="up">
                         <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold">
-                            Un logiciel adapté à votre façon de travailler
+                            Votre activité partout, directement sur mobile.
                         </h1>
                     </AnimateOnScroll>
                     <AnimateOnScroll type="up" delay={100}>
                         <p className="text-sm sm:text-base text-gray mt-4">
-                            Je conçois des solutions de gestion qui permettent aux entreprises de centraliser leur informations , simplifier leurs tâches et mieux suivre leur activité , en ligne ou hors ligne.
+                           Je conçois des applications mobiles adaptées à vos besoins pour faciliter l'accès à vos services, améliorer l'expérience de vos clients et simplifier certaines opérations de votre activité.
                         </p>
                     </AnimateOnScroll>
                 </div>

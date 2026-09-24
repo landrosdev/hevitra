@@ -68,17 +68,17 @@ export default function Header(){
                             }`}
                         >
                             <li>
-                                <Link href="/web" className="block px-4 py-3 hover:bg-blue hover:text-white transition-colors whitespace-nowrap">
+                                <Link href="/service/web" className="block px-4 py-3 hover:bg-blue hover:text-white transition-colors whitespace-nowrap">
                                    {t.header.nav.services.items.webDev}
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/logiciel" className="block px-4 py-3 hover:bg-blue hover:text-white transition-colors whitespace-nowrap">
+                                <Link href="/service/logiciel" className="block px-4 py-3 hover:bg-blue hover:text-white transition-colors whitespace-nowrap">
                                     {t.header.nav.services.items.softwareDev}
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/mobile" className="block px-4 py-3 hover:bg-blue hover:text-white transition-colors whitespace-nowrap">
+                                <Link href="/service/mobile" className="block px-4 py-3 hover:bg-blue hover:text-white transition-colors whitespace-nowrap">
                                     {t.header.nav.services.items.mobileApps}
                                 </Link>
                             </li>
@@ -86,7 +86,7 @@ export default function Header(){
                     </li>
                     <Link  className="hover:text-blue transition-colors" href="/apropos">{t.header.nav.about}</Link>
                     <Link  className="hover:text-blue transition-colors" href="">{t.header.nav.portfolio}</Link>
-                    <Link  className="hover:text-blue transition-colors" href="">{t.header.nav.contact}</Link>
+                    <Link  className="hover:text-blue transition-colors" href="/contact">{t.header.nav.contact}</Link>
                 </ul>
             </div>
 

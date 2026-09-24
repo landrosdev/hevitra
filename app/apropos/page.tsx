@@ -5,8 +5,6 @@ import Histoire from "../../components/apropos/Histoire"
 import Aproche from "../../components/apropos/Aproche"
 import Experiance from "../../components/apropos/Experiance"
 import Why from "../../components/apropos/Why"
-import AnimateOnScroll from "../../components/AnimateOnScroll"
-import { Target } from "lucide-react"
 export default function apropos (){
 
     return (

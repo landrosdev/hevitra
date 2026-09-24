@@ -1,12 +1,12 @@
 'use client'
-import AnimateOnScroll from "../../components/AnimateOnScroll"
+import AnimateOnScroll from "../../../components/AnimateOnScroll"
 import {
     Globe,Building2, ShoppingCart,UserRound, UsersRound, Layout, RefreshCcw, Hotel, House, CalendarCheck,
     GraduationCap, Stethoscope, Settings2, Store, Package, ShoppingBag, CreditCard, ClipboardList,  Boxes,
 } from "lucide-react"
 
-import ServiceCard from "../../components/ServiceCard"
-import HeroSection from "../../components/HeroSection"
+import ServiceCard from "../../../components/ServiceCard"
+import HeroSection from "../../../components/HeroSection"
 
 export default function Web (){
 
