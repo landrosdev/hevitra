@@ -160,17 +160,17 @@ export default function Header(){
 
                         <ul className={`flex flex-col overflow-hidden transition-all duration-300 ${mobileServicesOpen ? "max-h-40" : "max-h-0"}`}>
                             <li>
-                                <Link href="web" className="block py-2 pl-4 text-(--color-gray) hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>
+                                <Link href="/service/web" className="block py-2 pl-4 text-(--color-gray) hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>
                                     {t.header.nav.services.items.webDev}
                                 </Link>
                             </li>
                             <li>
-                                <Link href="logiciel" className="block py-2 pl-4 text-(--color-gray) hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>
+                                <Link href="/service/logiciel" className="block py-2 pl-4 text-(--color-gray) hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>
                                    {t.header.nav.services.items.softwareDev}
                                 </Link>
                             </li>
                             <li>
-                                <Link href="mobile" className="block py-2 pl-4 text-(--color-gray) hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>
+                                <Link href="/service/mobile" className="block py-2 pl-4 text-(--color-gray) hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>
                                     {t.header.nav.services.items.mobileApps}
                                 </Link>
                             </li>
@@ -179,7 +179,7 @@ export default function Header(){
 
                     <li><Link href="/apropos" className="block py-3 hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>{t.header.nav.about}</Link></li>
                     <li><Link href="" className="block py-3 hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>{t.header.nav.portfolio}</Link></li>
-                    <li><Link href="" className="block py-3 hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>{t.header.nav.contact}</Link></li>
+                    <li><Link href="/contact" className="block py-3 hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>{t.header.nav.contact}</Link></li>
                 </ul>
 
                 {/* Photo de profil en bas */}

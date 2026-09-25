@@ -43,7 +43,7 @@ export default function Hero (){
 
                 {/* Lien sous forme bouton vers page contact */}
                 <AnimateOnScroll type="up" delay={200}>
-                    <Link href="" className="btn btn-primary w-fit">
+                    <Link href="/contact" className="btn btn-primary w-fit">
                         {t.home.hero.button}
                     </Link>
                 </AnimateOnScroll>

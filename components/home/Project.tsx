@@ -76,8 +76,8 @@ export default function Project (){
                                 Vous avez besoin d&apos;une solution différente ? Nous pouvons également développer un logiciel sur mesure.
                             </h3>
                             <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-                                <Link href="" className="btn btn-primary w-full sm:w-auto">Voir la solution</Link>
-                                <Link href="" className="btn btn-outline w-full sm:w-auto">Demander une démo</Link>
+                                {/*<Link href="" className="btn btn-primary w-full sm:w-auto">Voir la solution</Link>*/}
+                                <Link href="/contact" className="btn btn-outline w-full sm:w-auto">Demander une démo</Link>
                             </div>
                         </div>
                     </AnimateOnScroll>
