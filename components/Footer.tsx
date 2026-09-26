@@ -51,7 +51,7 @@ export default function Footer (){
                     <div className="flex flex-col gap-2">
                         <h4 className="font-bold text-sm mb-2">Liens utiles</h4>
                         <Link className="text-sm text-white/70 hover:text-white transition-colors" href="/apropos">{t.header.nav.about}</Link>
-                        <Link className="text-sm text-white/70 hover:text-white transition-colors" href="">{t.header.nav.portfolio}</Link>
+                        <Link className="text-sm text-white/70 hover:text-white transition-colors" href="/projet">{t.header.nav.portfolio}</Link>
                         <Link className="text-sm text-white/70 hover:text-white transition-colors" href="/service/web">{t.header.nav.services.items.webDev}</Link>
                         <Link className="text-sm text-white/70 hover:text-white transition-colors" href="/service/logiciel">{t.header.nav.services.items.softwareDev}</Link>
                         <Link className="text-sm text-white/70 hover:text-white transition-colors" href="/service/mobile">{t.header.nav.services.items.mobileApps}</Link>

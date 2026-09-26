@@ -75,68 +75,67 @@ export default function WhyMe (){
                 </div>
 
                 {/* Panel processus de travail - déborde en bas avec fond bleu */}
-{/* Panel processus de travail - déborde en bas avec fond bleu */}
-<AnimateOnScroll type="up" delay={100} className="mt-10 -mb-16 md:-mb-20 bg-blue rounded-2xl p-5 md:p-6 relative z-10">
+                <AnimateOnScroll type="up" delay={100} className="mt-10 -mb-16 md:-mb-20 bg-blue rounded-2xl p-5 md:p-6 relative z-10">
 
-    <h3 className="text-white text-lg font-bold text-center mb-6">Processus de travail</h3>
+                    <h3 className="text-white text-lg font-bold text-center mb-6">Processus de travail</h3>
 
-    <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+                    <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
 
-        {/* Étape 1 */}
-        <div className="flex flex-col items-center text-center gap-1.5">
-            <div className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15">
-                <MessageCircle size={16} className="text-white" />
-            </div>
-            
-            <p className="text-white text-xs font-medium"> <span className="text-white/60 text-xs font-bold">01</span> Échange</p>
-        </div>
+                        {/* Étape 1 */}
+                        <div className="flex flex-col items-center text-center gap-1.5">
+                            <div className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15">
+                                <MessageCircle size={16} className="text-white" />
+                            </div>
+                            
+                            <p className="text-white text-xs font-medium"> <span className="text-white/60 text-xs font-bold">01</span> Échange</p>
+                        </div>
 
-        {/* Étape 2 */}
-        <div className="flex flex-col items-center text-center gap-1.5">
-            <div className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15">
-                <Search size={16} className="text-white" />
-            </div>
-            
-            <p className="text-white text-xs font-medium"> <span className="text-white/60 text-xs font-bold">02</span> Analyse</p>
-        </div>
+                        {/* Étape 2 */}
+                        <div className="flex flex-col items-center text-center gap-1.5">
+                            <div className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15">
+                                <Search size={16} className="text-white" />
+                            </div>
+                            
+                            <p className="text-white text-xs font-medium"> <span className="text-white/60 text-xs font-bold">02</span> Analyse</p>
+                        </div>
 
-        {/* Étape 3 */}
-        <div className="flex flex-col items-center text-center gap-1.5">
-            <div className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15">
-                <Code2 size={16} className="text-white" />
-            </div>
-            
-            <p className="text-white text-xs font-medium"><span className="text-white/60 text-xs font-bold">03</span> Développement</p>
-        </div>
+                        {/* Étape 3 */}
+                        <div className="flex flex-col items-center text-center gap-1.5">
+                            <div className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15">
+                                <Code2 size={16} className="text-white" />
+                            </div>
+                            
+                            <p className="text-white text-xs font-medium"><span className="text-white/60 text-xs font-bold">03</span> Développement</p>
+                        </div>
 
-        {/* Étape 4 */}
-        <div className="flex flex-col items-center text-center gap-1.5">
-            <div className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15">
-                <Rocket size={16} className="text-white" />
-            </div>
-            
-            <p className="text-white text-xs font-medium"> <span className="text-white/60 text-xs font-bold">04</span> Livraison</p>
-        </div>
+                        {/* Étape 4 */}
+                        <div className="flex flex-col items-center text-center gap-1.5">
+                            <div className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15">
+                                <Rocket size={16} className="text-white" />
+                            </div>
+                            
+                            <p className="text-white text-xs font-medium"> <span className="text-white/60 text-xs font-bold">04</span> Livraison</p>
+                        </div>
 
-        {/* Étape 5 */}
-        <div className="flex flex-col items-center text-center gap-1.5">
-            <div className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15">
-                <LifeBuoy size={16} className="text-white" />
-            </div>
-            <p className="text-white text-xs font-medium">  <span className="text-white/60 text-xs font-bold">05</span> Support</p>
-        </div>
+                        {/* Étape 5 */}
+                        <div className="flex flex-col items-center text-center gap-1.5">
+                            <div className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15">
+                                <LifeBuoy size={16} className="text-white" />
+                            </div>
+                            <p className="text-white text-xs font-medium">  <span className="text-white/60 text-xs font-bold">05</span> Support</p>
+                        </div>
 
-    </div>
+                    </div>
 
-    {/* Bouton CTA */}
-    <div className="flex justify-center mt-6">
-        <Link href="" className="flex items-center gap-2 bg-white text-blue px-5 py-2.5 rounded-md font-medium text-sm hover:bg-white/90 transition-colors">
-            Vous avez un projet ? Parlons-en
-            <ArrowRight size={16} />
-        </Link>
-    </div>
+                    {/* Bouton CTA */}
+                    <div className="flex justify-center mt-6">
+                        <Link href="/contact" className="flex items-center gap-2 bg-white text-blue px-5 py-2.5 rounded-md font-medium text-sm hover:bg-white/90 transition-colors">
+                            Vous avez un projet ? Parlons-en
+                            <ArrowRight size={16} />
+                        </Link>
+                    </div>
 
-</AnimateOnScroll>
+                </AnimateOnScroll>
             </div>
         </section>
     )

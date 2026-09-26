@@ -1,5 +1,6 @@
 'use client'
 import AnimateOnScroll from "../AnimateOnScroll"
+import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 
@@ -81,6 +82,14 @@ export default function Project (){
                             </div>
                         </div>
                     </AnimateOnScroll>
+                </div>
+
+                {/* Bouton CTA */}
+                <div className="flex justify-center mt-6">
+                    <Link href="/projet" className="flex items-center gap-2 btn-primary  px-5 py-2.5 rounded-md font-medium text-sm hover:bg-white/90 transition-colors">
+                        Voir tous les projets
+                        <ArrowRight size={16} />
+                    </Link>
                 </div>
 
             </div>

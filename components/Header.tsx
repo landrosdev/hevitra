@@ -85,7 +85,7 @@ export default function Header(){
                         </ul>
                     </li>
                     <Link  className="hover:text-blue transition-colors" href="/apropos">{t.header.nav.about}</Link>
-                    <Link  className="hover:text-blue transition-colors" href="">{t.header.nav.portfolio}</Link>
+                    <Link  className="hover:text-blue transition-colors" href="/projet">{t.header.nav.portfolio}</Link>
                     <Link  className="hover:text-blue transition-colors" href="/contact">{t.header.nav.contact}</Link>
                 </ul>
             </div>
@@ -144,7 +144,7 @@ export default function Header(){
                 {/* Menu */}
                 <ul className="flex flex-col gap-2 px-6 py-4 text-sm font-medium">
                     <li>
-                        <Link href="" className="block py-3 hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>
+                        <Link href="/" className="block py-3 hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>
                             {t.header.nav.home}
                         </Link>
                     </li>
@@ -178,7 +178,7 @@ export default function Header(){
                     </li>
 
                     <li><Link href="/apropos" className="block py-3 hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>{t.header.nav.about}</Link></li>
-                    <li><Link href="" className="block py-3 hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>{t.header.nav.portfolio}</Link></li>
+                    <li><Link href="/projet" className="block py-3 hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>{t.header.nav.portfolio}</Link></li>
                     <li><Link href="/contact" className="block py-3 hover:text-blue transition-colors" onClick={() => setMobileOpen(false)}>{t.header.nav.contact}</Link></li>
                 </ul>
 
