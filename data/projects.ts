@@ -49,7 +49,7 @@ export const projects: ProjectsData[] = [
                     "PostgreSQL",
                     "Tailwind CSS",
                 ],
-                image: "/projects/the_bridge/Accueil.png",
+                image: "/projects/The_bridge/bridge.png",
                 link: "https://www.thebridge2millions.com/",
             },
             {
@@ -61,8 +61,8 @@ export const projects: ProjectsData[] = [
                 role: "Maintenance technique",
                 year: "2026",
                 technologies: ["React Native","Expo","TypeScript","Supabase"],
-                image: "/projects/budgee/Accueil.png",
-                link: "URL_DE_BUDGEE",
+                image: "/projects/budgee/kloo.png",
+                link: "https://budgeeapp.netlify.app/",
             }
         ],
     },
