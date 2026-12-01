@@ -43,7 +43,7 @@ export default function Header(){
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 font-bold text-2xl tracking-tight">
                 <Code2 className="text-blue" size={26} />
-                <span>Landros<span className="text-blue">Dev</span></span>
+                <span>Hevitra</span>
             </Link>
 
             {/* Navigation */}
@@ -132,7 +132,7 @@ export default function Header(){
                 <div className="flex items-center justify-between px-6 py-4">
                     <Link href="/" className="flex items-center gap-2 font-bold text-xl tracking-tight" onClick={() => setMobileOpen(false)}>
                         <Code2 className="text-blue" size={22} />
-                        <span>Landros<span className="text-blue">Dev</span></span>
+                        <span>Hevitra</span>
                     </Link>
                     <button onClick={() => setMobileOpen(false)}>
                         <X size={24} />

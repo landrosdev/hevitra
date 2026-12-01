@@ -19,9 +19,9 @@ const fontText = localFont({
 })
 
 export const metadata: Metadata = {
-  title: "LandrosDev | Développeur Freelance Web, Application et Logiciel",
+  title: "Hevitra | Assistant documentaire",
   description:
-    "LandrosDev, développeur freelance spécialisé en applications mobiles Flutter, backends NestJS, sites web Next.js/React et bases de données PostgreSQL. Développement web, mobile et logiciel sur mesure.",
+    "Hevitra, assistant documentaire de démonstration : posez une question sur un PDF et lisez la réponse avec les passages sources surlignés.",
   icons: {
     icon: "/images/ico.png", // Chemin vers votre image placée dans le dossier public/
   },

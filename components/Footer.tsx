@@ -26,7 +26,7 @@ export default function Footer (){
                     <div className="flex flex-col gap-4">
                         <Link href="/" className="flex items-center gap-2 font-bold text-2xl tracking-tight text-white">
                             <Code2 className="text-white" size={26} />
-                            <span>Landros<span className="text-white/70">Dev</span></span>
+                            <span>Hevitra</span>
                         </Link>
 
                         <p className="text-sm text-white/70">Développeur Web, Application et Logiciel</p>
@@ -69,7 +69,7 @@ export default function Footer (){
                 </div>
                 {/* Copyright */}
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mt-12 pt-6 border-t border-white/20 text-xs text-white/60">
-                    <p>© {startYear}{currentYear > startYear ? `–${currentYear}` : ""} LandrosDev. Tous droits réservés.</p>
+                    <p>© {startYear}{currentYear > startYear ? `–${currentYear}` : ""} Hevitra. Tous droits réservés.</p>
                     <Link href="/cookies" className="hover:text-white transition-colors">
                         Politique de cookies
                     </Link>
