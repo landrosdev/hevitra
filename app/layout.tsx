@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import Watermark from "../components/Watermark";
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Watermark />
         <div className="relative z-10 flex-1 flex flex-col">{children}</div>
+        <Analytics />
       </body>
     </html>
   );
