@@ -26,6 +26,13 @@
   --r-input: 8px;
   --r-card: 12px;
   --r-chip: 999px;
+
+  /* Logo : couleurs fixes, identiques en clair et en sombre */
+  --logo-bg: #3f4bd8;
+  --logo-page: #ffffff;
+  --logo-line: #9aa1c4;
+  --logo-mark: #ffe27a;
+  --logo-ink: #161a33;
 }
 
 /* Mode sombre selon le système */
