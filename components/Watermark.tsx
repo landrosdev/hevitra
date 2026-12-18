@@ -9,7 +9,7 @@ export default function Watermark() {
         stroke="currentColor"
         strokeLinecap="round"
       >
-        <rect x="9" y="6" width="14" height="20" rx="2" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+        <rect x="9" y="6" width="14" height="20" rx="var(--r-input)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
         <line x1="12" y1="11" x2="20" y2="11" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
         <line x1="12" y1="16" x2="20" y2="16" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
         <line x1="12" y1="21" x2="17" y2="21" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />

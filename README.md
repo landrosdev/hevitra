@@ -1,38 +1,37 @@
 # Hevitra Web
 
-Interface d'Hevitra, assistant documentaire de démonstration (projet de portfolio). Projet [Next.js](https://nextjs.org) créé avec [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Interface française de démonstration non commerciale pour interroger des documents et retrouver les passages sources des réponses.
 
-## Getting Started
+## Démarrer en local
 
-First, run the development server:
+Le backend est dans le dépôt voisin `hevitra-api`. Préparez d’abord sa base de données et son fichier `.env` en suivant le README du backend et `hevitra-api/.env.example`. Pour le frontend local, configurez aussi `ALLOWED_ORIGIN=http://localhost:3000` dans le `.env` du backend, puis lancez-le :
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```powershell
+cd ..\hevitra-api
+npm install
+npm run migrate:up
+npm run seed:examples
+npm run start:dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+L’API locale écoute sur `http://localhost:7860`. Dans ce dépôt frontend, `.env.development` pointe déjà vers cette adresse. Lancez ensuite :
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+cd ..\hevitra
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Ouvrez [http://localhost:3000](http://localhost:3000). Next.js charge les variables dans cet ordre : `process.env`, `.env.development.local`, `.env.local`, `.env.development`, puis `.env`. Les premières sources définies ont priorité ; `.env.local` peut donc remplacer l’adresse de `.env.development`.
 
-## Learn More
+`NEXT_PUBLIC_API_URL` est intégré au bundle navigateur à la compilation. Utilisez `.env.development` pour le backend local, `.env` pour l’API de démonstration et `.env.example` comme modèle. Les liens GitHub et portfolio à personnaliser, ainsi que les limites d’envoi affichées, sont dans `lib/config.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+## Vérifications
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```powershell
+npm test
+npm run lint
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Les appels du navigateur vont directement vers l’API ; aucune route intermédiaire Next.js ne relaie les fichiers envoyés. Le détail des routes, de la session et des limites est dans [`docs/contrat-api.md`](./docs/contrat-api.md).
