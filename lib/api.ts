@@ -170,6 +170,13 @@ export interface UploadedDocumentView extends DocumentView {
   chunkCount: number;
 }
 
+export interface UploadProgress {
+  phase: "uploading" | "processing";
+  loaded: number;
+  total: number | null;
+  percentage: number | null;
+}
+
 export interface QuestionSource {
   number: number;
   page: number | null;
@@ -414,21 +421,95 @@ export function listDocuments(): Promise<DocumentView[]> {
   );
 }
 
-export function uploadDocument(file: File): Promise<UploadedDocumentView> {
+export function uploadDocument(
+  file: File,
+  onProgress?: (progress: UploadProgress) => void,
+): Promise<UploadedDocumentView> {
+  return requestWithSession((sessionId) =>
+    uploadWithProgress(file, sessionId, onProgress),
+  );
+}
+
+function uploadWithProgress(
+  file: File,
+  sessionId: string,
+  onProgress?: (progress: UploadProgress) => void,
+): Promise<UploadedDocumentView> {
+  const url = `${getApiBaseUrl()}/documents`;
   const body = new FormData();
   body.append("file", file);
 
-  return requestWithSession((sessionId) =>
-    request<UploadedDocumentView>(
-      "/documents",
-      {
-        method: "POST",
-        headers: { "X-Session-Id": sessionId },
-        body,
-      },
-      UPLOAD_TIMEOUT_MS,
-    ),
-  );
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", url);
+    xhr.timeout = UPLOAD_TIMEOUT_MS;
+    xhr.setRequestHeader("X-Session-Id", sessionId);
+
+    xhr.upload.onprogress = (event) => {
+      onProgress?.({
+        phase: "uploading",
+        loaded: event.loaded,
+        total: event.lengthComputable ? event.total : null,
+        percentage: event.lengthComputable
+          ? Math.round((event.loaded / event.total) * 100)
+          : null,
+      });
+    };
+    xhr.upload.onload = () => {
+      onProgress?.({
+        phase: "processing",
+        loaded: file.size,
+        total: file.size,
+        percentage: 100,
+      });
+    };
+    xhr.onload = () => {
+      let responseBody: unknown;
+      try {
+        responseBody = JSON.parse(xhr.responseText);
+      } catch {
+        responseBody = undefined;
+      }
+
+      if (xhr.status < 200 || xhr.status >= 300) {
+        reject(toApiError(xhr.status, responseBody));
+      } else if (responseBody === undefined) {
+        reject(
+          new ApiError(
+            xhr.status,
+            "La réponse du serveur est invalide.",
+            "INTERNAL_ERROR",
+          ),
+        );
+      } else {
+        resolve(responseBody as UploadedDocumentView);
+      }
+    };
+    xhr.onerror = () => {
+      reject(
+        new ApiError(
+          0,
+          "Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.",
+          "INTERNAL_ERROR",
+        ),
+      );
+    };
+    xhr.ontimeout = () => {
+      reject(
+        new ApiError(
+          0,
+          "L’envoi a dépassé le délai autorisé. Réessayez.",
+          "INTERNAL_ERROR",
+        ),
+      );
+    };
+    xhr.onabort = () => {
+      reject(
+        new ApiError(0, "L’envoi a été interrompu.", "INTERNAL_ERROR", "none"),
+      );
+    };
+    xhr.send(body);
+  });
 }
 
 export function askQuestion(input: AskQuestionInput): Promise<AskQuestionResponse> {
