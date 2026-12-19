@@ -482,6 +482,11 @@ function uploadWithProgress(
       });
     };
     xhr.onload = () => {
+      if (xhr.status === 0) {
+        reject(uploadNetworkError());
+        return;
+      }
+
       let responseBody: unknown;
       try {
         responseBody = JSON.parse(xhr.responseText);
@@ -503,20 +508,12 @@ function uploadWithProgress(
         resolve(responseBody as UploadedDocumentView);
       }
     };
-    xhr.onerror = () => {
-      reject(
-        new ApiError(
-          0,
-          "Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.",
-          "INTERNAL_ERROR",
-        ),
-      );
-    };
+    xhr.onerror = () => reject(uploadNetworkError());
     xhr.ontimeout = () => {
       reject(
         new ApiError(
           0,
-          "L’envoi a dépassé le délai autorisé. Réessayez.",
+          "Le traitement prend trop de temps, réessaie dans un instant.",
           "INTERNAL_ERROR",
         ),
       );
@@ -528,6 +525,14 @@ function uploadWithProgress(
     };
     xhr.send(body);
   });
+}
+
+function uploadNetworkError(): ApiError {
+  return new ApiError(
+    0,
+    "Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.",
+    "INTERNAL_ERROR",
+  );
 }
 
 export function askQuestion(input: AskQuestionInput): Promise<AskQuestionResponse> {

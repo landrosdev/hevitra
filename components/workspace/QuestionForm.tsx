@@ -23,16 +23,20 @@ export default function QuestionForm({
       onSubmit={onSubmit}
     >
       <label className="font-semibold" htmlFor="question">
-        Que veux-tu savoir sur ce document ?
+        Pose une question précise sur le contenu du document
       </label>
       <textarea
         className="mt-3 min-h-32 w-full resize-y rounded-input border border-line bg-bg px-3 py-3 text-ink placeholder:text-muted"
         id="question"
         maxLength={MAX_QUESTION_LENGTH}
         onChange={(event) => onQuestionChange(event.currentTarget.value)}
-        placeholder="Écris ta question ici…"
+        placeholder="Exemple : Où se déroule la photosynthèse ?"
         value={question}
       />
+      <p className="mt-2 text-sm leading-6 text-muted">
+        La réponse s&apos;appuie uniquement sur les passages du document. Si
+        l&apos;information ne s&apos;y trouve pas, Hevitra vous le dira.
+      </p>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted" aria-live="polite">
           {question.length} / {MAX_QUESTION_LENGTH} caractères
