@@ -3,27 +3,146 @@
 import { PDF_LIMITS } from "./config.ts";
 
 export type ApiErrorCode =
-  | "CONFIGURATION_ERROR"
+  | "SESSION_MISSING"
+  | "SESSION_INVALID"
+  | "SESSION_NOT_FOUND"
   | "SESSION_EXPIRED"
   | "SESSION_QUESTION_LIMIT"
-  | "DAILY_DEMO_LIMIT"
-  | "IP_RATE_LIMIT"
+  | "DAILY_LLM_LIMIT"
+  | "IP_RATE_LIMIT_SESSION_CREATE"
+  | "IP_RATE_LIMIT_DOCUMENT_UPLOAD"
+  | "FILE_MISSING"
   | "FILE_TOO_LARGE"
-  | "TOO_MANY_PAGES"
-  | "NETWORK_ERROR"
-  | "TIMEOUT"
-  | "INVALID_RESPONSE"
-  | "API_ERROR";
+  | "FILE_NOT_PDF"
+  | "SESSION_DOCUMENT_LIMIT"
+  | "PDF_TOO_MANY_PAGES"
+  | "PDF_NO_TEXT"
+  | "PDF_UNREADABLE"
+  | "QUESTION_EMPTY"
+  | "QUESTION_TOO_LONG"
+  | "DOCUMENT_INVALID"
+  | "DOCUMENT_NOT_FOUND"
+  | "DOCUMENT_FORBIDDEN"
+  | "LLM_UNAVAILABLE"
+  | "LLM_RATE_LIMITED"
+  | "INTERNAL_ERROR";
+
+interface ApiErrorTranslation {
+  message: string | (() => string);
+  recovery: "new-session" | "retry" | "none";
+}
+
+const API_ERROR_TRANSLATIONS: Record<ApiErrorCode, ApiErrorTranslation> = {
+  SESSION_MISSING: {
+    message: "Ta session n’est plus valide. Une nouvelle session va être créée.",
+    recovery: "new-session",
+  },
+  SESSION_INVALID: {
+    message: "Ta session n’est plus valide. Une nouvelle session va être créée.",
+    recovery: "new-session",
+  },
+  SESSION_NOT_FOUND: {
+    message: "Ta session n’est plus valide. Une nouvelle session va être créée.",
+    recovery: "new-session",
+  },
+  SESSION_EXPIRED: {
+    message: "Ta session n’est plus valide. Une nouvelle session va être créée.",
+    recovery: "new-session",
+  },
+  SESSION_QUESTION_LIMIT: {
+    message: "Limite de questions de la session atteinte.",
+    recovery: "none",
+  },
+  DAILY_LLM_LIMIT: {
+    message: "Plafond quotidien de la démo atteint. Réessaie demain.",
+    recovery: "none",
+  },
+  IP_RATE_LIMIT_SESSION_CREATE: {
+    message: "Trop de tentatives depuis ton adresse. Réessaie dans quelques minutes.",
+    recovery: "none",
+  },
+  IP_RATE_LIMIT_DOCUMENT_UPLOAD: {
+    message: "Trop de tentatives depuis ton adresse. Réessaie dans quelques minutes.",
+    recovery: "none",
+  },
+  FILE_MISSING: {
+    message: "Choisis le fichier PDF à envoyer.",
+    recovery: "none",
+  },
+  FILE_TOO_LARGE: {
+    message: () => `Fichier trop gros (${PDF_LIMITS.maxSizeLabel} maximum).`,
+    recovery: "none",
+  },
+  FILE_NOT_PDF: {
+    message: "Le fichier doit être un PDF.",
+    recovery: "none",
+  },
+  SESSION_DOCUMENT_LIMIT: {
+    message: "Limite de documents de la session atteinte.",
+    recovery: "none",
+  },
+  PDF_TOO_MANY_PAGES: {
+    message: () => `PDF trop long (${PDF_LIMITS.maxPages} pages maximum).`,
+    recovery: "none",
+  },
+  PDF_NO_TEXT: {
+    message: "PDF scanné sans texte détectable.",
+    recovery: "none",
+  },
+  PDF_UNREADABLE: {
+    message: "PDF illisible. Vérifie le fichier puis réessaie.",
+    recovery: "none",
+  },
+  QUESTION_EMPTY: {
+    message: "Saisis une question.",
+    recovery: "none",
+  },
+  QUESTION_TOO_LONG: {
+    message: "Question trop longue (500 caractères maximum).",
+    recovery: "none",
+  },
+  DOCUMENT_INVALID: {
+    message: "Identifiant de document invalide.",
+    recovery: "none",
+  },
+  DOCUMENT_NOT_FOUND: {
+    message: "Document introuvable.",
+    recovery: "none",
+  },
+  DOCUMENT_FORBIDDEN: {
+    message: "Tu n’as pas accès à ce document.",
+    recovery: "none",
+  },
+  LLM_UNAVAILABLE: {
+    message: "Service de réponse indisponible. Réessaie.",
+    recovery: "retry",
+  },
+  LLM_RATE_LIMITED: {
+    message: "Service de réponse saturé. Réessaie dans un instant.",
+    recovery: "retry",
+  },
+  INTERNAL_ERROR: {
+    message: "Erreur interne. Réessaie.",
+    recovery: "retry",
+  },
+};
 
 export class ApiError extends Error {
   readonly status: number;
   readonly code: ApiErrorCode;
+  readonly recovery: "new-session" | "retry" | "none";
 
-  constructor(status: number, message: string, code: ApiErrorCode) {
+  constructor(
+    status: number,
+    message: string,
+    code: ApiErrorCode,
+    recovery = API_ERROR_TRANSLATIONS[code].recovery,
+  ) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.code = code;
+    this.recovery = recovery;
   }
 }
 
@@ -79,7 +198,8 @@ function getApiBaseUrl(): string {
     throw new ApiError(
       0,
       "La variable NEXT_PUBLIC_API_URL est absente. Configurez l’URL de l’API avant de démarrer Hevitra.",
-      "CONFIGURATION_ERROR",
+      "INTERNAL_ERROR",
+      "none",
     );
   }
 
@@ -138,14 +258,14 @@ async function fetchWithTimeout(
       throw new ApiError(
         0,
         "La requête a dépassé le délai autorisé. Réessayez.",
-        "TIMEOUT",
+        "INTERNAL_ERROR",
       );
     }
 
     throw new ApiError(
       0,
       "Impossible de joindre le serveur. Vérifiez votre connexion puis réessayez.",
-      "NETWORK_ERROR",
+      "INTERNAL_ERROR",
     );
   } finally {
     clearTimeout(timeout);
@@ -160,74 +280,65 @@ async function readJson(response: Response): Promise<unknown> {
   }
 }
 
-function messageFromBody(body: unknown): string {
-  if (typeof body !== "object" || body === null || !("message" in body)) {
-    return "";
-  }
+function isApiErrorCode(code: unknown): code is ApiErrorCode {
+  return (
+    typeof code === "string" &&
+    Object.prototype.hasOwnProperty.call(API_ERROR_TRANSLATIONS, code)
+  );
+}
 
-  const message = body.message;
-  if (typeof message === "string") return message;
-  if (Array.isArray(message)) return message.filter((item) => typeof item === "string").join(". ");
-  return "";
+function genericMessageForStatus(status: number): string {
+  switch (status) {
+    case 400:
+      return "La requête est invalide. Vérifie les informations.";
+    case 401:
+      return "Ta session n’est plus valide.";
+    case 403:
+      return "Tu n’as pas accès à cette ressource.";
+    case 404:
+      return "Ressource introuvable.";
+    case 413:
+      return `Fichier trop gros (${PDF_LIMITS.maxSizeLabel} maximum).`;
+    case 415:
+      return "Le fichier doit être un PDF.";
+    case 422:
+      return "Le document n’a pas pu être traité.";
+    case 429:
+      return "Trop de tentatives. Réessaie dans quelques minutes.";
+    case 503:
+      return "Service temporairement indisponible. Réessaie.";
+    default:
+      return "Erreur interne. Réessaie.";
+  }
+}
+
+function genericRecoveryForStatus(status: number): ApiError["recovery"] {
+  if (status === 401) return "none";
+  if (status === 0 || status === 429 || status === 500 || status === 503) return "retry";
+  return "none";
 }
 
 function toApiError(status: number, body: unknown): ApiError {
-  const apiMessage = messageFromBody(body);
-  const normalizedMessage = apiMessage.toLocaleLowerCase("fr");
+  const rawCode =
+    typeof body === "object" && body !== null && "code" in body
+      ? body.code
+      : undefined;
 
-  if (status === 401 && normalizedMessage.includes("session inconnue ou expirée")) {
+  if (!isApiErrorCode(rawCode)) {
     return new ApiError(
       status,
-      "Votre session a expiré. Une nouvelle session va être créée.",
-      "SESSION_EXPIRED",
+      genericMessageForStatus(status),
+      "INTERNAL_ERROR",
+      genericRecoveryForStatus(status),
     );
   }
 
-  if (status === 429 && normalizedMessage.includes("questions atteinte pour cette session")) {
-    return new ApiError(
-      status,
-      "Vous avez atteint la limite de questions de cette session.",
-      "SESSION_QUESTION_LIMIT",
-    );
-  }
-
-  if (status === 429 && normalizedMessage.includes("limite quotidienne de la démo")) {
-    return new ApiError(
-      status,
-      "Le plafond quotidien de la démonstration est atteint. Réessayez demain.",
-      "DAILY_DEMO_LIMIT",
-    );
-  }
-
-  if (status === 429 && normalizedMessage.includes("depuis cette ip")) {
-    return new ApiError(
-      status,
-      "Trop de requêtes ont été envoyées depuis cette adresse. Réessayez dans quelques minutes.",
-      "IP_RATE_LIMIT",
-    );
-  }
-
-  if (status === 413) {
-    return new ApiError(
-      status,
-      `Le fichier dépasse la taille maximale autorisée de ${PDF_LIMITS.maxSizeLabel}.`,
-      "FILE_TOO_LARGE",
-    );
-  }
-
-  if (status === 422 && normalizedMessage.includes("maximum est de") && normalizedMessage.includes("pages")) {
-    return new ApiError(
-      status,
-      `Ce PDF dépasse la limite de ${PDF_LIMITS.maxPages} pages.`,
-      "TOO_MANY_PAGES",
-    );
-  }
-
-  return new ApiError(
-    status,
-    apiMessage || "La requête n’a pas pu aboutir. Réessayez.",
-    "API_ERROR",
-  );
+  const translation = API_ERROR_TRANSLATIONS[rawCode];
+  const message =
+    typeof translation.message === "function"
+      ? translation.message()
+      : translation.message;
+  return new ApiError(status, message, rawCode, translation.recovery);
 }
 
 async function request<T>(
@@ -240,7 +351,7 @@ async function request<T>(
 
   if (!response.ok) throw toApiError(response.status, body);
   if (body === undefined) {
-    throw new ApiError(response.status, "La réponse du serveur est invalide.", "INVALID_RESPONSE");
+    throw new ApiError(response.status, "La réponse du serveur est invalide.", "INTERNAL_ERROR");
   }
 
   return body as T;
@@ -269,7 +380,7 @@ async function requestWithSession<T>(
   try {
     return await makeRequest(sessionId);
   } catch (error) {
-    if (!(error instanceof ApiError) || error.code !== "SESSION_EXPIRED") throw error;
+    if (!(error instanceof ApiError) || error.recovery !== "new-session") throw error;
 
     clearSessionId();
     const newSession = await createSession();
