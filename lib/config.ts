@@ -5,6 +5,9 @@ export const PDF_LIMITS = {
   maxSizeLabel: "4 Mo",
 } as const;
 
+/* Cette limite doit rester alignée avec MAX_DOCUMENTS_PER_SESSION côté backend. */
+export const MAX_SESSION_DOCUMENTS = 3;
+
 /* Remplacer ces liens par les profils publics du projet. */
 export const EXTERNAL_LINKS = {
   github: "https://github.com/landrosdev?tab=repositories",

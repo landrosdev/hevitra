@@ -1,6 +1,6 @@
 "use client";
 
-import { PDF_LIMITS } from "./config.ts";
+import { MAX_SESSION_DOCUMENTS, PDF_LIMITS } from "./config.ts";
 
 export type ApiErrorCode =
   | "SESSION_MISSING"
@@ -146,6 +146,17 @@ export class ApiError extends Error {
   }
 }
 
+export function apiErrorFromUnknown(error: unknown): ApiError {
+  if (error instanceof ApiError) return error;
+
+  const translation = API_ERROR_TRANSLATIONS.INTERNAL_ERROR;
+  const message =
+    typeof translation.message === "function"
+      ? translation.message()
+      : translation.message;
+  return new ApiError(500, message, "INTERNAL_ERROR", translation.recovery);
+}
+
 export interface HealthResponse {
   status: "ok";
   uptime: number;
@@ -164,6 +175,13 @@ export interface DocumentView {
   isExample: boolean;
   pageCount: number | null;
   createdAt: string;
+}
+
+export function getRemainingDocumentCount(
+  documents: readonly DocumentView[],
+): number {
+  const uploadedCount = documents.filter((document) => !document.isExample).length;
+  return Math.max(0, MAX_SESSION_DOCUMENTS - uploadedCount);
 }
 
 export interface UploadedDocumentView extends DocumentView {
